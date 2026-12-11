@@ -1,11 +1,11 @@
 [package]
 name = "tangra"
 description = "🪵 A lightweight and easy to use Rust logging library"
-version = "1.4.0"
+version = "1.4.1"
 edition = "2021"
 license = "MIT"
 readme = "README.md"
 
 [dependencies]
-chrono = "=0.4.45"
+chrono = "=0.4.46"
 whoami = "=2.1.3"
