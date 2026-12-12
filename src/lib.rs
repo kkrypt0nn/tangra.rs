@@ -1,12 +1,9 @@
-extern crate chrono;
-extern crate whoami;
-
 use std::collections::HashMap;
 use std::fs::{File, OpenOptions};
 use std::io::Write;
 use std::panic::Location;
 
-use chrono::Local;
+use jiff::ZonedDateTime;
 
 use crate::levels::Level;
 
@@ -83,15 +80,17 @@ impl Logger {
             // Date & Time Now
             (
                 "$[now:date]",
-                Local::now().format(&self.date_format).to_string(),
+                ZonedDateTime::now().strftime(&self.date_format).to_string(),
             ),
             (
                 "$[now:datetime]",
-                Local::now().format(&self.datetime_format).to_string(),
+                ZonedDateTime::now()
+                    .strftime(&self.datetime_format)
+                    .to_string(),
             ),
             (
                 "$[now:time]",
-                Local::now().format(&self.time_format).to_string(),
+                ZonedDateTime::now().strftime(&self.time_format).to_string(),
             ),
             // System
             ("$[sys:architecture]", whoami::cpu_arch().to_string()),
